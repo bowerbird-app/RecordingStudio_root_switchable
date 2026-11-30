@@ -11,7 +11,7 @@ require_relative "../app/controllers/recording_studio_root_switchable/root_switc
 
 class RecordingStudioRootSwitchableTest < Minitest::Test
   def test_version_exists
-    assert_equal "0.17.0", RecordingStudioRootSwitchable::VERSION
+    assert_equal "0.18.0", RecordingStudioRootSwitchable::VERSION
   end
 
   def test_root_switch_controller_uses_recording_studio_layout
@@ -155,7 +155,7 @@ class RecordingStudioRootSwitchableTest < Minitest::Test
     assert_includes gemspec_source, 'spec.add_dependency "recording_studio_accessible", ">= 0.44.0", "< 1.0"'
     assert_includes gemspec_source, 'spec.add_dependency "recording_studio_cache", ">= 0.5", "< 1.0"'
     assert_includes gemspec_source, 'spec.add_dependency "recording_studio_metrics", ">= 0.9.0", "< 1.0"'
-    assert_includes gemspec_source, 'spec.add_dependency "flat_pack", ">= 0.1.341"'
+    assert_includes gemspec_source, 'spec.add_dependency "flat_pack", ">= 0.2.4", "< 1.0"'
     assert_includes gemspec_source, 'spec.add_dependency "view_component", ">= 4.14", "< 5"'
   end
 
@@ -163,7 +163,7 @@ class RecordingStudioRootSwitchableTest < Minitest::Test
     root = File.expand_path("..", __dir__)
 
     latest = {
-      flat_pack: "v0.2.0",
+      flat_pack: "v0.2.4",
       recording_studio: "v7.8.0",
       accessible: "v0.56.0",
       cache: "v0.8.0",
@@ -196,7 +196,7 @@ class RecordingStudioRootSwitchableTest < Minitest::Test
     refute File.exist?(File.join(root, "test/support/widen_recording_studio_requirement.rb"))
 
     locked = {
-      flat_pack: "0.2.0",
+      flat_pack: "0.2.4",
       recording_studio: "7.8.0",
       accessible: "0.56.0",
       cache: "0.8.0",
@@ -215,9 +215,9 @@ class RecordingStudioRootSwitchableTest < Minitest::Test
       assert_includes lock, "recording_studio_trashable (#{locked[:trashable]})", relative
       assert_includes lock, "view_component (4.19.0)", relative
       assert_includes lock, "crass (1.0.8)", relative
-      assert_includes lock, "recording_studio_root_switchable (0.17.0)", relative
+      assert_includes lock, "recording_studio_root_switchable (0.18.0)", relative
       assert_includes lock, "rails (8.1.4.1)", relative
-      assert_includes lock, "flat_pack (>= 0.1.341)", relative
+      assert_includes lock, "flat_pack (>= 0.2.4, < 1.0)", relative
       assert_includes lock, "recording_studio (>= 7.0, < 8.0)", relative
     end
   end
