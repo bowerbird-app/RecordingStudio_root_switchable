@@ -4,6 +4,7 @@ module RecordingStudioRootSwitchable
   module RootSwitch
     # Switch forms shared by the dropdown menu and the collapsed list.
     class RowsComponent < ViewComponent::Base
+      # The disabled new-root row still uses these classes. A dropdown item has no second line.
       ITEM_CLASSES = [
         "flex items-center gap-[var(--dropdown-item-gap)]",
         "w-full",

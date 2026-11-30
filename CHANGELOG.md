@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-11-30
+
+### Changed
+- Require `flat_pack` `>= 0.2.4`, `< 1.0`. Development and dummy pins move to
+  tag `v0.2.4` (`~> 0.2`).
+- Switch rows, the menu divider, the new-root link, the no-JS picker link, and
+  the new-root modal button render FlatPack dropdown items. The disabled
+  new-root row is unchanged: it still shows the reason on a second line.
+
+### Upgrade Notes
+- No migration from this gem.
+- Hosts need FlatPack 0.2.4 or newer, and below 1.0. FlatPack 0.1 no longer
+  resolves.
+- Hosts that moved to FlatPack 0.2 already removed the manual
+  `flat_pack/heroicons` importmap pin and any `flat-pack--icon` controller
+  registration. That still applies.
+
 ## [0.17.0] - 2026-11-19
 
 ### Changed
@@ -875,7 +892,8 @@ the dummy database, and Tailwind when they are already usable.
 - RecordingStudioAccessible integration for default access checks
 - Dummy app coverage for multiple scopes and fallback behavior
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.17.0...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.18.0...HEAD
+[0.18.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.16.1...v0.17.0
 [0.16.1]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.15.1...v0.16.0

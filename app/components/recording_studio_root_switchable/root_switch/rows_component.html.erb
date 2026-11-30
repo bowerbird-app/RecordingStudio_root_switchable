@@ -1,39 +1,42 @@
 <% menu_rows.switch_rows.each do |row| %>
-  <%= button_to menu_rows.form_action,
+  <%= render FlatPack::Button::DropdownItem::Component.new(
+    text: row.label,
+    url: menu_rows.form_action,
     method: :patch,
-    params: menu_rows.form_params_for(row),
-    form: { class: "w-full" },
-    class: item_classes,
-    role: "menuitem" do %>
-    <span class="flex-1"><%= row.label %></span>
-  <% end %>
+    params: menu_rows.form_params_for(row)
+  ) %>
 <% end %>
 <% offer = menu_rows.new_root_offer %>
 <% if offer&.visible? || menu_rows.new_root_path.present? %>
   <% if menu_rows.switch_rows.any? %>
-    <div class="my-1 border-t border-(--surface-border-color)" role="separator"></div>
+    <%= render FlatPack::Button::DropdownDivider::Component.new %>
   <% end %>
   <% if offer&.modal? %>
     <noscript>
       <style>.rs-new-root-button { display: none !important; }</style>
-      <%= link_to offer.picker_path, class: item_classes, role: "menuitem" do %>
-        <%= render RecordingStudioRootSwitchable::RootSwitch::NewRootLabelComponent.new(label: offer.label, icon: offer.icon) %>
-      <% end %>
+      <%= render FlatPack::Button::DropdownItem::Component.new(
+        text: offer.label,
+        icon: offer.icon.presence,
+        href: offer.picker_path
+      ) %>
     </noscript>
-    <button type="button" class="<%= item_classes %> rs-new-root-button" data-modal-id="<%= offer.modal_id %>" role="menuitem">
-      <%= render RecordingStudioRootSwitchable::RootSwitch::NewRootLabelComponent.new(label: offer.label, icon: offer.icon) %>
-    </button>
+    <%= render FlatPack::Button::DropdownItem::Component.new(
+      text: offer.label,
+      icon: offer.icon.presence,
+      class: "rs-new-root-button",
+      type: "button",
+      data: { modal_id: offer.modal_id }
+    ) %>
   <% elsif offer&.disabled? %>
     <div class="<%= item_classes %> cursor-not-allowed opacity-60" role="menuitem" aria-disabled="true">
       <%= render RecordingStudioRootSwitchable::RootSwitch::NewRootLabelComponent.new(label: offer.label, icon: offer.icon) %>
       <span class="text-xs text-(--surface-muted-content-color)"><%= offer.disabled_reason %></span>
     </div>
   <% elsif menu_rows.new_root_path.present? %>
-    <%= link_to menu_rows.new_root_path, class: item_classes, role: "menuitem" do %>
-      <%= render RecordingStudioRootSwitchable::RootSwitch::NewRootLabelComponent.new(
-        label: menu_rows.new_root_label,
-        icon: menu_rows.new_root_icon
-      ) %>
-    <% end %>
+    <%= render FlatPack::Button::DropdownItem::Component.new(
+      text: menu_rows.new_root_label,
+      icon: menu_rows.new_root_icon.presence,
+      href: menu_rows.new_root_path
+    ) %>
   <% end %>
 <% end %>

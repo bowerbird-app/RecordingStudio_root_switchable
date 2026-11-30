@@ -19,6 +19,25 @@ It lets a host app resolve and persist a current root recording per actor, per d
 
 This addon was derived from the Recording Studio gem template and keeps the same engine-oriented structure, dummy app workflow, install generator, migration generator, and FlatPack-first UI conventions while replacing the template sample feature with root-switching behavior.
 
+## Upgrading to 0.18.0
+
+No migration from this gem. Require `flat_pack` `>= 0.2.4`, `< 1.0`.
+Development and dummy pins move to FlatPack tag `v0.2.4` (`~> 0.2`).
+FlatPack 0.1 no longer resolves.
+
+Switch rows, the divider, the new-root link, the no-JS picker link, and the
+new-root modal button are FlatPack dropdown items. The disabled new-root row
+still shows its reason on a second line.
+
+Hosts that moved to FlatPack 0.2 already removed the manual
+`flat_pack/heroicons` importmap pin and any `flat-pack--icon` controller
+registration. That still applies.
+
+```ruby
+gem "recording_studio_root_switchable", "~> 0.18.0"
+gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.4"
+```
+
 ## Upgrading to 0.17.0
 
 No migration from this gem. Development and dummy pins move to Recording
@@ -763,6 +782,9 @@ import "@hotwired/turbo-rails"
 
 Short summaries; full detail is in [`CHANGELOG.md`](CHANGELOG.md).
 
+### 0.18.0
+- Require `flat_pack` `>= 0.2.4`, `< 1.0`. Development and dummy pins move to FlatPack `v0.2.4`. Switch rows, the divider, the new-root link, the no-JS picker link, and the new-root modal button render FlatPack dropdown items. The disabled new-root row still shows its reason on a second line. No migration. FlatPack 0.1 no longer resolves.
+
 ### 0.17.0
 - Development and dummy pins: Recording Studio `v7.8.0`, FlatPack `v0.2.0`, Accessible `v0.56.0`, Cache `v0.8.0`, Metrics `v0.10.0`, Trashable `v1.2.3`. Gemspec floors are unchanged. Hosts MUST run the Recording Studio 7.4, 7.5 and 7.7 migrations if they have not. flat_pack 0.2.0 is supported; hosts moving to 0.2 must remove the manual `flat_pack/heroicons` importmap pin and any `flat-pack--icon` controller registration.
 
@@ -847,14 +869,14 @@ Add the gems to your host app:
 
 ```ruby
 gem "recording_studio", "~> 7.8", github: "bowerbird-app/RecordingStudio", tag: "v7.8.0"
-gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.0"
+gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.4"
 gem "view_component", "4.19.0"
 gem "recording_studio_accessible", "~> 0.56", github: "bowerbird-app/RecordingStudio_accessible", tag: "v0.56.0"
 gem "recording_studio_trashable", "~> 1.2", github: "bowerbird-app/RecordingStudio_trashable",
                                             tag: "v1.2.3", require: false
 gem "recording_studio_cache", "~> 0.8", github: "bowerbird-app/RecordingStudio_cache", tag: "v0.8.0"
 gem "recording_studio_metrics", "~> 0.10", github: "bowerbird-app/RecordingStudio_metrics", tag: "v0.10.0"
-gem "recording_studio_root_switchable", "~> 0.17.0"
+gem "recording_studio_root_switchable", "~> 0.18.0"
 ```
 
 Then run:
