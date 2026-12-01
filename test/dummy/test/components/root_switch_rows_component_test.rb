@@ -88,28 +88,29 @@ class RootSwitchRowsComponentTest < ViewComponent::TestCase
     assert_nil button["href"]
     assert_includes button.text, "New…"
     assert button.at_css("svg path[d*='M12 4.5v15m7.5-7.5h-15']")
-    assert_includes noscript, ".rs-new-root-button { display: none !important; }"
+    assert_includes noscript, ".rs-new-root-button { display: none; }"
+    refute_includes noscript, "!important"
     assert_match(
       %r{href="/recording_studio_root_switchable/v1/new_roots\?scope=studio"},
       noscript
     )
     assert_includes noscript, "New…"
-    refute_match(/rs-new-root-button/, noscript.sub(".rs-new-root-button { display: none !important; }", ""))
+    refute_match(/rs-new-root-button/, noscript.sub(".rs-new-root-button { display: none; }", ""))
     assert_includes fragment.at_css("[role='separator']")["class"].split, "h-px"
   end
 
-  test "a disabled offer keeps its reason and stays off the dropdown item" do
+  test "a disabled offer is a dropdown item with the reason as its description" do
     render_inline(rows_for(build_rows(offer: disabled_offer)))
 
-    row = fragment.at_css("[role='menuitem'][aria-disabled='true']")
+    row = fragment.at_css("button[role='menuitem'][disabled]")
+    reason = fragment.at_css("##{row['aria-describedby']}")
 
-    assert_equal "div", row.name
+    assert_equal "true", row["data-flat-pack-dropdown-item"]
     assert_includes row["class"].split, "cursor-not-allowed"
-    assert_includes row["class"].split, "opacity-60"
     assert_includes row.text, "New workspace"
-    assert_includes row.text, "Not available on this plan."
+    assert_equal "Not available on this plan.", reason.text.strip
+    assert_includes reason["class"], "text-xs"
     assert row.at_css("svg")
-    assert_nil row["data-flat-pack-dropdown-item"]
     assert_nil fragment.at_css("button.rs-new-root-button")
     assert fragment.at_css("[role='separator']")
   end

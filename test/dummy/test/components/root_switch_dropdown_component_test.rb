@@ -13,60 +13,55 @@ class RootSwitchDropdownComponentTest < ViewComponent::TestCase
     assert_equal "Studio Workspace", name.text.strip
     assert_includes name["class"].split, "truncate"
     refute_includes name["class"].split, "hidden"
-    assert_nil trigger.at_css("span.md\\:hidden")
+    assert_nil trigger.at_css(".fp-button__leading")
+    refute_includes trigger["class"].to_s, "max-md:sr-only"
     assert_includes rendered_content, "Client Alpha"
   end
 
-  test "below_md renders name and badge spans with aria-label" do
+  test "below_md is a responsive icon-only trigger with the avatar in the leading slot" do
     render_inline(dropdown(compact: :below_md))
     trigger = trigger_element
     name = trigger.at_css("span[class*='max-w-[9rem]']")
-    wrap = trigger.at_css("span[class*='md:hidden']")
+    leading = trigger.at_css(".fp-button__leading")
     badge = compact_avatar(trigger)
 
     assert_equal "Studio Workspace", trigger["aria-label"]
     assert_equal "Studio Workspace", trigger["title"]
+    assert_equal "ghost", trigger["data-fp-style"]
+    assert_includes trigger["class"].to_s, "rounded-[var(--button-round-border-radius)]"
+    assert_includes trigger["class"].to_s, "max-md:h-[var(--button-round-size-sm)]"
+    assert_includes trigger["class"].to_s, "max-md:p-[var(--button-icon-only-padding-sm)]"
     assert_equal "Studio Workspace", name.text.strip
-    assert_includes name["class"].split, "hidden"
-    refute_includes name["class"].split, "inline-block"
-    assert_includes name["class"].split, "md:inline-block"
-    assert_includes name["class"].split, "rs-root-switch-compact-name"
-    assert_equal "SW", wrap.text.strip
-    assert_includes wrap["class"].split, "md:hidden"
+    refute_includes name["class"].split, "hidden"
+    refute_includes name["class"].split, "md:inline-block"
+    assert_includes name.parent["class"].to_s, "max-md:sr-only"
+    assert_equal "SW", leading.text.strip
+    assert_includes leading["class"].to_s, "max-md:absolute"
+    assert_includes leading["class"].to_s, "md:h-6"
     assert_includes avatar_size_classes(badge), "h-8"
     assert_includes avatar_size_classes(badge), "w-8"
-    classes = dropdown_wrapper["class"].to_s
-    assert_includes classes, "rs-root-switch-compact--below-md"
-    assert_includes classes, "rs-root-switch-compact--bare"
-    refute_includes classes, "rs-root-switch-compact--button"
-    refute_includes classes, "max-md:[&_button]:px-0"
-    refute_includes classes, "max-md:[&_button]:gap-0"
-    refute_includes classes, "max-md:[&_button]:min-w-0"
-    refute_includes classes, "max-md:[&_[data-flat-pack--button-dropdown-target=chevron]]:hidden"
-    refute_includes classes, "max-md:[&_button>span.shrink-0]:hidden"
+    refute_includes rendered_content, "rs-root-switch"
     assert trigger.at_css("[data-flat-pack--button-dropdown-target='chevron']")
+    assert_includes chevron_slot(trigger)["class"].to_s, "max-md:hidden"
     assert_includes rendered_content, "Client Alpha"
   end
 
-  test "always hides the name and shows the badge" do
+  test "always is an icon-only round trigger and keeps the accessible name" do
     render_inline(dropdown(compact: :always))
     trigger = trigger_element
-    name = trigger.at_css("span.hidden")
     badge = compact_avatar(trigger)
 
     assert_equal "Studio Workspace", trigger["aria-label"]
-    assert_equal "Studio Workspace", name.text.strip
-    refute_includes name["class"].split, "md:inline-block"
+    assert_equal "Studio Workspace", trigger["title"]
+    assert_equal "ghost", trigger["data-fp-style"]
+    assert_includes trigger["class"].to_s, "rounded-[var(--button-round-border-radius)]"
+    assert_includes trigger["class"].to_s, "h-[var(--button-round-size-sm)]"
+    assert_includes trigger["class"].to_s, "p-[var(--button-icon-only-padding-sm)]"
+    assert_nil trigger.at_css("span[class*='max-w-[9rem]']")
     assert_equal "SW", badge.text.strip
-    refute_includes compact_avatar_wrap(trigger)["class"].split, "md:hidden"
+    assert_includes trigger.at_css(".fp-button__leading")["class"].to_s, "absolute"
     assert_includes avatar_size_classes(badge), "h-8"
-    classes = dropdown_wrapper["class"].to_s
-    assert_includes classes, "rs-root-switch-compact--always"
-    assert_includes classes, "rs-root-switch-compact--bare"
-    refute_includes classes, "[&_button]:px-0"
-    refute_includes classes, "[&_button]:gap-0"
-    refute_includes classes, "[&_button]:min-w-0"
-    refute_includes classes, "max-md:[&_button]:px-0"
+    refute_includes rendered_content, "rs-root-switch"
     assert_nil trigger.at_css("[data-flat-pack--button-dropdown-target='chevron']")
   end
 
@@ -88,13 +83,10 @@ class RootSwitchDropdownComponentTest < ViewComponent::TestCase
     render_inline(dropdown(compact: nil))
     trigger = trigger_element
 
-    classes = dropdown_wrapper["class"].to_s
     assert trigger.at_css("[data-flat-pack--button-dropdown-target='chevron']")
-    refute_includes classes, "rs-root-switch-compact--below-md"
-    refute_includes classes, "rs-root-switch-compact--always"
-    refute_includes classes, "max-md:[&_button]:px-0"
-    refute_includes classes, "[&_button]:px-0"
-    refute_includes classes, "max-md:[&_[data-flat-pack--button-dropdown-target=chevron]]:hidden"
+    refute_includes trigger["class"].to_s, "max-md:h-[var(--button-round-size-sm)]"
+    refute_includes trigger["class"].to_s, "h-[var(--button-round-size-sm)]"
+    refute_includes rendered_content, "rs-root-switch"
   end
 
   test "none selected compact trigger falls back to an icon" do
@@ -150,23 +142,22 @@ class RootSwitchDropdownComponentTest < ViewComponent::TestCase
     assert_match(/Invalid compact: :phone/, error.message)
   end
 
-  test "button chrome keeps caller style classes and uses a static compact class" do
+  test "button chrome keeps the caller style and the round icon-only size" do
     render_inline(dropdown(compact: :below_md, compact_chrome: :button, size: :md, style: :default))
     trigger = trigger_element
-    wrap = trigger.at_css("span[class*='md:hidden']")
     badge = compact_avatar(trigger)
-    classes = dropdown_wrapper["class"].to_s
 
     assert_equal "Studio Workspace", trigger["aria-label"]
     assert_equal "Studio Workspace", trigger["title"]
-    assert_equal "SW", wrap.text.strip
-    assert_includes wrap["class"].split, "rs-root-switch-compact-badge"
+    assert_equal "default", trigger["data-fp-style"]
+    assert_includes trigger["class"].to_s, "fp-button-raised"
+    assert_includes trigger["class"].to_s, "rounded-[var(--button-round-border-radius)]"
+    assert_includes trigger["class"].to_s, "max-md:h-[var(--button-round-size-md)]"
+    assert_includes trigger["class"].to_s, "max-md:w-[var(--button-round-size-md)]"
+    assert_equal "SW", trigger.at_css(".fp-button__leading").text.strip
     assert_includes avatar_size_classes(badge), "h-10"
     assert_includes avatar_size_classes(badge), "w-10"
-    assert_includes classes, "rs-root-switch-compact--button"
-    assert_includes classes, "rs-root-switch-compact--md"
-    refute_includes classes, "rs-root-switch-compact--bare"
-    refute_includes classes, "max-md:[&_button]:border-0"
+    refute_includes rendered_content, "rs-root-switch"
     assert trigger.at_css("[data-flat-pack--button-dropdown-target='chevron']")
     assert_includes trigger["class"].to_s, "border"
   end
@@ -184,27 +175,26 @@ class RootSwitchDropdownComponentTest < ViewComponent::TestCase
     refute_includes avatar_size_classes(compact_avatar(trigger_element)), "h-10"
   end
 
-  test "bare chrome output stays the default compact badge wrap" do
-    render_inline(dropdown(compact: :below_md, compact_chrome: :bare))
-    wrap = trigger_element.at_css("span[class*='md:hidden']")
-    classes = dropdown_wrapper["class"].to_s
+  test "bare chrome uses the quiet ghost style even when the caller passed another style" do
+    render_inline(dropdown(compact: :below_md, compact_chrome: :bare, style: :primary))
+    trigger = trigger_element
 
-    assert_includes wrap["class"].split, "rs-root-switch-compact-badge"
-    assert_includes avatar_size_classes(compact_avatar(trigger_element)), "h-8"
-    assert_includes classes, "rs-root-switch-compact--bare"
-    refute_includes classes, "rs-root-switch-compact--button"
+    assert_equal "ghost", trigger["data-fp-style"]
+    assert_includes trigger["class"].to_s, "fp-button-flat"
+    assert_includes trigger["class"].to_s, "rounded-[var(--button-round-border-radius)]"
+    assert_includes avatar_size_classes(compact_avatar(trigger)), "h-8"
+    refute_includes rendered_content, "rs-root-switch"
   end
 
-  test "button chrome names the label and badge so compact CSS can drop leftover slots" do
+  test "button chrome keeps the truncated name beside the avatar from md up" do
     render_inline(dropdown(compact: :below_md, compact_chrome: :button, size: :md, style: :default))
     trigger = trigger_element
-    name = trigger.at_css(".rs-root-switch-compact-name")
-    wrap = trigger.at_css(".rs-root-switch-compact-badge")
+    name = trigger.at_css("span[class*='max-w-[9rem]']")
 
     assert_equal "Studio Workspace", name.text.strip
-    assert_equal "SW", wrap.text.strip
+    assert_equal "SW", trigger.at_css(".fp-button__leading").text.strip
     assert trigger.at_css("[data-flat-pack--button-dropdown-target='chevron']")
-    assert trigger.at_css("span.min-w-0")
+    assert_includes name.parent["class"].to_s, "max-md:sr-only"
   end
 
   test "invalid compact_chrome raises" do
@@ -217,10 +207,6 @@ class RootSwitchDropdownComponentTest < ViewComponent::TestCase
 
   def trigger_element
     Nokogiri::HTML5.fragment(rendered_content).at_css("[data-flat-pack--button-dropdown-target='trigger']")
-  end
-
-  def dropdown_wrapper
-    Nokogiri::HTML5.fragment(rendered_content).at_css(".fp-button-dropdown")
   end
 
   def dropdown(compact:, compact_chrome: nil, badge_size: nil, style: :ghost, size: :sm)
@@ -242,8 +228,8 @@ class RootSwitchDropdownComponentTest < ViewComponent::TestCase
     root.at_css("span[class*='aspect-square']")
   end
 
-  def compact_avatar_wrap(root)
-    compact_avatar(root).parent
+  def chevron_slot(root)
+    root.at_css("[data-flat-pack--button-dropdown-target='chevron']").parent
   end
 
   def selected_rows

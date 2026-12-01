@@ -48,56 +48,27 @@ class RootSwitchCompactTriggerTest < Minitest::Test
     assert_equal :sm, size
   end
 
-  def test_compact_wrapper_classes_are_static
-    always = RecordingStudioRootSwitchable::RootSwitch::CompactTrigger.wrapper_class(
-      compact: :always,
-      chrome: :bare,
-      size: :sm
-    )
-    below = RecordingStudioRootSwitchable::RootSwitch::CompactTrigger.wrapper_class(
-      compact: :below_md,
-      chrome: :bare,
-      size: :sm
-    )
-    button = RecordingStudioRootSwitchable::RootSwitch::CompactTrigger.wrapper_class(
-      compact: :below_md,
-      chrome: :button,
-      size: :md
-    )
+  def test_compact_modes_map_onto_flatpack_icon_only
+    trigger = RecordingStudioRootSwitchable::RootSwitch::CompactTrigger
 
-    assert_includes always, "rs-root-switch-compact--bare"
-    assert_includes always, "rs-root-switch-compact--always"
-    refute_includes always, "[&_button]:px-0"
-    assert_includes below, "rs-root-switch-compact--below-md"
-    refute_includes below, "max-md:[&_button]:px-0"
-    assert_includes button, "rs-root-switch-compact--button"
-    assert_includes button, "rs-root-switch-compact--md"
-    refute_includes button, "rs-root-switch-compact--bare"
+    assert_equal :below_md, trigger.icon_only_for(:below_md)
+    assert_equal :below_md, trigger.icon_only_for("below_md")
+    assert_equal true, trigger.icon_only_for(:always)
+    assert_equal :ghost, trigger::BARE_STYLE
   end
 
-  def test_compact_stylesheet_owns_bare_and_button_rules
-    css = File.read(
-      File.expand_path(
-        "../app/assets/stylesheets/recording_studio_root_switchable.css",
-        __dir__
-      )
-    )
+  def test_nil_compact_has_no_icon_only_mapping
+    error = assert_raises(KeyError) do
+      RecordingStudioRootSwitchable::RootSwitch::CompactTrigger.icon_only_for(nil)
+    end
 
-    refute_includes css, "max-md:["
-    assert_includes css, ".rs-root-switch-compact--bare.rs-root-switch-compact--always .fp-button-dropdown__trigger"
-    assert_includes css, "border-width: 0"
-    assert_includes css, "padding: 0"
-    assert_includes css, ".rs-root-switch-compact--button.rs-root-switch-compact--always .fp-button-dropdown__trigger"
-    assert_includes css, "padding: var(--rs-root-switch-compact-pad)"
-    assert_includes css, "width: var(--rs-root-switch-compact-box)"
-    assert_includes css, "@media (width < 48rem)"
-    assert_includes css, ".rs-root-switch-compact--button.rs-root-switch-compact--below-md .fp-button-dropdown__trigger"
-    assert_includes css, ".rs-root-switch-compact--always .rs-root-switch-compact-name"
-    assert_includes css, ".rs-root-switch-compact--below-md .rs-root-switch-compact-name"
-    assert_includes css, ".fp-button-dropdown__trigger > span.min-w-0"
-    assert_includes css, "flex: 0 0 auto"
-    assert_includes css, "overflow: visible"
-    assert_includes css, "width: var(--rs-root-switch-compact-icon) !important"
+    assert_match(/nil/, error.message)
+  end
+
+  def test_compact_stylesheet_is_gone
+    path = File.expand_path("../app/assets/stylesheets/recording_studio_root_switchable.css", __dir__)
+
+    refute File.exist?(path)
   end
 
   def test_invalid_compact_raises

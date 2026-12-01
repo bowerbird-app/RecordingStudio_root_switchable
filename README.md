@@ -19,6 +19,29 @@ It lets a host app resolve and persist a current root recording per actor, per d
 
 This addon was derived from the Recording Studio gem template and keeps the same engine-oriented structure, dummy app workflow, install generator, migration generator, and FlatPack-first UI conventions while replacing the template sample feature with root-switching behavior.
 
+## Upgrading to 0.19.0
+
+No migration from this gem. Require `flat_pack` `>= 0.2.7`, `< 1.0`.
+Development and dummy pins move to FlatPack tag `v0.2.7` (`~> 0.2`).
+
+Compact triggers use Flatpack's own dropdown APIs. `:below_md` passes
+`icon_only: :below_md`. `:always` passes `icon_only: true`. The initials
+avatar sits in the leading slot. `compact_chrome: :bare` uses Flatpack's
+quiet `ghost` style with `round: true` (the workspace-switcher demo).
+`:button` keeps the caller's `style:` and the round icon-only size for
+`size:`. `badge_size:` still selects the avatar size. Drop
+`stylesheet_link_tag "recording_studio_root_switchable"`. The gem stylesheet
+is gone. Rebuild the host Tailwind sheet so Flatpack's `max-md:` button
+classes are generated.
+
+A refused new-root row is a disabled Flatpack dropdown item. `description:`
+is the reason.
+
+```ruby
+gem "recording_studio_root_switchable", "~> 0.19.0"
+gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.7"
+```
+
 ## Upgrading to 0.18.0
 
 No migration from this gem. Require `flat_pack` `>= 0.2.4`, `< 1.0`.
@@ -782,6 +805,9 @@ import "@hotwired/turbo-rails"
 
 Short summaries; full detail is in [`CHANGELOG.md`](CHANGELOG.md).
 
+### 0.19.0
+- Require `flat_pack` `>= 0.2.7`, `< 1.0`. Development and dummy pins move to FlatPack `v0.2.7`. Compact mode uses Flatpack `icon_only`, the leading avatar slot, and `round: true`. `:bare` is the quiet `ghost` style. The gem stylesheet is gone. A disabled new-root row is a Flatpack dropdown item with `description:`. No migration.
+
 ### 0.18.0
 - Require `flat_pack` `>= 0.2.4`, `< 1.0`. Development and dummy pins move to FlatPack `v0.2.4`. Switch rows, the divider, the new-root link, the no-JS picker link, and the new-root modal button render FlatPack dropdown items. The disabled new-root row still shows its reason on a second line. No migration. FlatPack 0.1 no longer resolves.
 
@@ -869,14 +895,14 @@ Add the gems to your host app:
 
 ```ruby
 gem "recording_studio", "~> 7.8", github: "bowerbird-app/RecordingStudio", tag: "v7.8.0"
-gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.4"
+gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.7"
 gem "view_component", "4.19.0"
 gem "recording_studio_accessible", "~> 0.56", github: "bowerbird-app/RecordingStudio_accessible", tag: "v0.56.0"
 gem "recording_studio_trashable", "~> 1.2", github: "bowerbird-app/RecordingStudio_trashable",
                                             tag: "v1.2.3", require: false
 gem "recording_studio_cache", "~> 0.8", github: "bowerbird-app/RecordingStudio_cache", tag: "v0.8.0"
 gem "recording_studio_metrics", "~> 0.10", github: "bowerbird-app/RecordingStudio_metrics", tag: "v0.10.0"
-gem "recording_studio_root_switchable", "~> 0.18.0"
+gem "recording_studio_root_switchable", "~> 0.19.0"
 ```
 
 Then run:
@@ -1363,32 +1389,33 @@ the icon for that placement.
 ```
 
 `compact:` is `nil` by default (full name, truncated to a max width so a long
-workspace cannot crowd the rest of the nav). `:below_md` shows a FlatPack
-Avatar of up to two initials below the md breakpoint, and the truncated name
-from md up. `:always` keeps the badge at every width. `compact_chrome:` is
-`:bare` by default. That is the 0.13.0 compact trigger: no border, no extra
-padding, box is the avatar. `:button` keeps the caller's `style:`, `size:`,
-border, padding, and radius. Only the label becomes the initials badge, like
-an icon-only FlatPack button. The compact box matches an icon-only button of
-the same `size:`. Any other `compact_chrome:` value raises `ArgumentError`.
+workspace cannot crowd the rest of the nav). `:below_md` maps to Flatpack
+`icon_only: :below_md`. `:always` maps to `icon_only: true`. The initials
+avatar is the leading slot. Below md the avatar is the trigger. From md up,
+`:below_md` shows the avatar, the truncated name, and the chevron.
+`compact_chrome:` is `:bare` by default. That uses Flatpack's quiet `ghost`
+style with `round: true`, the same shape as Flatpack's workspace switcher.
+A caller `style:` on a bare compact trigger is replaced by `ghost`. `:button`
+keeps the caller's `style:` and `size:`, with `round: true`, so the compact
+box is the round icon-only button for that size. Any other `compact_chrome:`
+value raises `ArgumentError`.
 `badge_size:` is a FlatPack Avatar size (`:xs`, `:sm`, `:md`, `:lg`, `:xl`,
 `:"2xl"`). The default is `:sm`, unless `compact_chrome: :button` is set and
 you omit `badge_size:`, in which case the badge follows `size:`. An explicit
-`badge_size:` still wins. Invalid sizes raise `ArgumentError`. Compact mode
-has no chevron: `:always` passes `show_chevron: false`, and `:below_md` hides
-the chevron below md. From md up, `:below_md` keeps the usual padded
-name-and-chevron trigger. The trigger `aria-label` and `title` stay the full
-current name. A blank or emoji-only name, or the none-selected state, uses a
-workspace icon instead of initials. Any other `compact:` value raises
-`ArgumentError`. Phone `menu_row` output does not change.
+`badge_size:` still wins. Invalid sizes raise `ArgumentError`. Flatpack's
+leading slot stretches that avatar to the slot, so the painted circle follows
+the button size. `:always` passes `show_chevron: false`. `:below_md` hides
+the chevron below md and shows it from md up. The trigger `title` stays the
+full current name. Compact mode also sets `aria-label` to that name. A blank
+or emoji-only name, or the none-selected state, uses a workspace icon instead
+of initials. Any other `compact:` value raises `ArgumentError`. Phone
+`menu_row` output does not change.
 
-Load the gem stylesheet after Tailwind. Compact rules live there, including
-the `max-md` chrome. Hosts do not need to scan the gem for those utilities.
+There is no gem stylesheet. Rebuild the host Tailwind sheet after moving to
+Flatpack 0.2.7 so the `max-md:` button classes exist.
 
-```erb
-<%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
-<%= stylesheet_link_tag "recording_studio_root_switchable", "data-turbo-track": "reload" %>
-```
+A refused new-root row is a disabled Flatpack dropdown item. The reason is
+`description:`.
 
 Inside a host dropdown, render the list. The gem wraps the rows in
 `FlatPack::Menu::Collapse`. The header is the current root, and the rows switch
@@ -1438,10 +1465,8 @@ The dummy app in `test/dummy/` demonstrates:
 - two scopes (`all_workspaces` and `client_workspaces`)
 - `/placements` shows the dropdown, the host-menu list, and a collapsing button group
 - the dummy top nav uses `compact: :below_md`, `compact_chrome: :button`,
-  `style: :default`, and `size: :md` next to a default md round icon button
-  (see `docs/screenshots/root-switch-compact-390.png` and
-  `docs/screenshots/root-switch-compact-desktop.png`). Placements also shows
-  `compact_chrome: :bare` (`docs/screenshots/root-switch-compact-bare-390.png`)
+  `style: :default`, and `size: :md` next to a default md round icon button.
+  Placements shows `compact: :always` as `:bare` and as `:button`
 - per-device persistence through the encrypted cookie-backed device key
 - fallback behavior when a persisted selection is no longer valid
 - Accessible `v0.11.1` wiring: 0.8–0.11 migrations (string `role`,

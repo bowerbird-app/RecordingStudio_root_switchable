@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-01
+
+### Changed
+- Require `flat_pack` `>= 0.2.7`, `< 1.0`. Development and dummy pins move to
+  tag `v0.2.7` (`~> 0.2`).
+- Compact triggers use Flatpack `icon_only`. `:below_md` passes
+  `icon_only: :below_md`. `:always` passes `icon_only: true`. The initials
+  avatar is the leading slot. `title` and `aria-label` stay the current name.
+- `compact_chrome: :bare` uses Flatpack's quiet `ghost` style with
+  `round: true`. `:button` keeps the caller's `style:` and the round
+  icon-only size for `size:`. `badge_size:` still selects the avatar size,
+  including the button-size default when chrome is `:button`.
+- Remove `app/assets/stylesheets/recording_studio_root_switchable.css`. Hosts
+  drop `stylesheet_link_tag "recording_studio_root_switchable"`.
+- A disabled new-root row is a Flatpack dropdown item with `disabled: true`
+  and `description:` set to the reason.
+
+### Upgrade Notes
+- No migration from this gem.
+- Hosts need Flatpack 0.2.7 or newer, and below 1.0.
+- Remove `stylesheet_link_tag "recording_studio_root_switchable"`.
+- Rebuild the host Tailwind sheet so Flatpack's `max-md:` button classes are
+  generated. Reload Flatpack CSS for the leading-slot size rule.
+- `:bare` compact triggers ignore a caller `style:` and render `ghost`. Pass
+  `compact_chrome: :button` to keep `style:`.
+- From md up, `:below_md` keeps the avatar beside the name. Flatpack's
+  leading slot stretches the avatar to the button box (`width` and `height`
+  `100%`), so `badge_size:` does not paint a separate circle.
+
+```ruby
+gem "recording_studio_root_switchable", "~> 0.19.0"
+gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.7"
+```
+
 ## [0.18.0] - 2026-11-30
 
 ### Changed
@@ -892,7 +926,8 @@ the dummy database, and Tailwind when they are already usable.
 - RecordingStudioAccessible integration for default access checks
 - Dummy app coverage for multiple scopes and fallback behavior
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.18.0...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.19.0...HEAD
+[0.19.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.16.1...v0.17.0
 [0.16.1]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.16.0...v0.16.1
