@@ -11,7 +11,7 @@ require_relative "../app/controllers/recording_studio_root_switchable/root_switc
 
 class RecordingStudioRootSwitchableTest < Minitest::Test
   def test_version_exists
-    assert_equal "0.18.0", RecordingStudioRootSwitchable::VERSION
+    assert_equal "0.19.0", RecordingStudioRootSwitchable::VERSION
   end
 
   def test_root_switch_controller_uses_recording_studio_layout
@@ -155,7 +155,7 @@ class RecordingStudioRootSwitchableTest < Minitest::Test
     assert_includes gemspec_source, 'spec.add_dependency "recording_studio_accessible", ">= 0.44.0", "< 1.0"'
     assert_includes gemspec_source, 'spec.add_dependency "recording_studio_cache", ">= 0.5", "< 1.0"'
     assert_includes gemspec_source, 'spec.add_dependency "recording_studio_metrics", ">= 0.9.0", "< 1.0"'
-    assert_includes gemspec_source, 'spec.add_dependency "flat_pack", ">= 0.2.4", "< 1.0"'
+    assert_includes gemspec_source, 'spec.add_dependency "flat_pack", ">= 0.2.7", "< 1.0"'
     assert_includes gemspec_source, 'spec.add_dependency "view_component", ">= 4.14", "< 5"'
   end
 
@@ -163,7 +163,7 @@ class RecordingStudioRootSwitchableTest < Minitest::Test
     root = File.expand_path("..", __dir__)
 
     latest = {
-      flat_pack: "v0.2.4",
+      flat_pack: "v0.2.7",
       recording_studio: "v7.8.0",
       accessible: "v0.56.0",
       cache: "v0.8.0",
@@ -196,7 +196,7 @@ class RecordingStudioRootSwitchableTest < Minitest::Test
     refute File.exist?(File.join(root, "test/support/widen_recording_studio_requirement.rb"))
 
     locked = {
-      flat_pack: "0.2.4",
+      flat_pack: "0.2.7",
       recording_studio: "7.8.0",
       accessible: "0.56.0",
       cache: "0.8.0",
@@ -215,9 +215,9 @@ class RecordingStudioRootSwitchableTest < Minitest::Test
       assert_includes lock, "recording_studio_trashable (#{locked[:trashable]})", relative
       assert_includes lock, "view_component (4.19.0)", relative
       assert_includes lock, "crass (1.0.8)", relative
-      assert_includes lock, "recording_studio_root_switchable (0.18.0)", relative
+      assert_includes lock, "recording_studio_root_switchable (0.19.0)", relative
       assert_includes lock, "rails (8.1.4.1)", relative
-      assert_includes lock, "flat_pack (>= 0.2.4, < 1.0)", relative
+      assert_includes lock, "flat_pack (>= 0.2.7, < 1.0)", relative
       assert_includes lock, "recording_studio (>= 7.0, < 8.0)", relative
     end
   end
@@ -235,9 +235,7 @@ class RecordingStudioRootSwitchableTest < Minitest::Test
       assert_operator flat_pack, :<, tailwind, name
       assert_operator source.index('stylesheet_link_tag "flat_pack/application"'), :<, tailwind, name
       assert_operator source.index('stylesheet_link_tag "flat_pack/rich_text"'), :<, tailwind, name
-      gem_sheet = source.index('stylesheet_link_tag "recording_studio_root_switchable"')
-      refute_nil gem_sheet, name
-      assert_operator tailwind, :<, gem_sheet, name
+      refute_includes source, "recording_studio_root_switchable", name
     end
   end
 
@@ -269,15 +267,19 @@ class RecordingStudioRootSwitchableTest < Minitest::Test
         __dir__
       )
     )
-    assert_includes rows_source, "NewRootLabelComponent.new("
-    label_source = File.read(
+    assert_includes rows_source, "disabled: true"
+    assert_includes rows_source, "description: offer.disabled_reason"
+    refute_includes rows_source, "NewRootLabelComponent"
+    refute_includes rows_source, "!important"
+    refute File.exist?(
       File.expand_path(
         "../app/components/recording_studio_root_switchable/root_switch/new_root_label_component.rb",
         __dir__
       )
     )
-    assert_includes label_source, "FlatPack::Shared::IconComponent.new(name: icon.to_s, size: :sm)"
-    assert_includes label_source, "return if icon.blank?"
+    refute File.exist?(
+      File.expand_path("../app/assets/stylesheets/recording_studio_root_switchable.css", __dir__)
+    )
     refute_includes rows_source, 'aria-hidden="true">+</span>'
     assert_includes view_source, "content_for :title, @page_copy.fetch(:title)"
     assert_includes view_source, "content_for :subtitle, page_subtitle if page_subtitle"

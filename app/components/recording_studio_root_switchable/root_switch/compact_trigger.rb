@@ -6,10 +6,15 @@ module RecordingStudioRootSwitchable
       MODES = [nil, :below_md, :always].freeze
       CHROMES = %i[bare button].freeze
       DEFAULT_CHROME = :bare
+      # Flatpack's workspace switcher uses ghost. It is the quiet built-in style.
+      BARE_STYLE = :ghost
+      ICON_ONLY = {
+        below_md: :below_md,
+        always: true
+      }.freeze
       FALLBACK_ICON = "building-office-2"
       DEFAULT_BADGE_SIZE = :sm
       DEFAULT_BUTTON_SIZE = :md
-      WRAPPER_ROOT_CLASS = "rs-root-switch-compact"
 
       def self.normalize!(value)
         return nil if value.nil?
@@ -29,6 +34,10 @@ module RecordingStudioRootSwitchable
               "Invalid compact_chrome: #{value.inspect}. Must be :bare or :button."
       end
 
+      def self.icon_only_for(compact)
+        ICON_ONLY.fetch(normalize!(compact))
+      end
+
       def self.resolve_badge_size!(badge_size:, compact_chrome:, button_size:)
         return normalize_badge_size!(badge_size) unless badge_size.nil?
         return normalize_badge_size!(resolved_button_size(button_size)) if compact_chrome == :button
@@ -38,17 +47,6 @@ module RecordingStudioRootSwitchable
 
       def self.resolved_button_size(value)
         value.nil? ? DEFAULT_BUTTON_SIZE : coerce_symbol(value)
-      end
-
-      def self.wrapper_class(compact:, chrome:, size:)
-        return if compact.nil?
-
-        [
-          WRAPPER_ROOT_CLASS,
-          "#{WRAPPER_ROOT_CLASS}--#{compact.to_s.tr('_', '-')}",
-          "#{WRAPPER_ROOT_CLASS}--#{chrome}",
-          "#{WRAPPER_ROOT_CLASS}--#{resolved_button_size(size)}"
-        ].join(" ")
       end
 
       def self.initials(name)

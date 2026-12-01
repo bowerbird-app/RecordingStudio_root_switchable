@@ -25,6 +25,9 @@ class RootSwitchPlacementsTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "[data-controller='recording-studio-root-switchable--root-switch-dropdown']", count: 0
 
+    assert_select "#root-switch-compact-bare [data-flat-pack--button-dropdown-target='trigger'][data-fp-style='ghost'][aria-label='Studio Workspace']"
+    assert_select "#root-switch-compact-button [data-flat-pack--button-dropdown-target='trigger'][data-fp-style='default'][aria-label='Studio Workspace']"
+
     assert_select "#root-switch-standalone" do
       assert_select "[data-flat-pack--button-dropdown-target='trigger']", text: /Studio Workspace/
       assert_select "[data-flat-pack--button-dropdown-target='trigger'][title='Studio Workspace']"

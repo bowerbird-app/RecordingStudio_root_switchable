@@ -26,11 +26,12 @@ class RootSwitchDropdownTest < ActionDispatch::IntegrationTest
     assert_select "[data-controller='flat-pack--button-dropdown']" do
       assert_select "[data-flat-pack--button-dropdown-target='trigger']", text: /Studio Workspace/
       assert_select "[data-flat-pack--button-dropdown-target='trigger'][aria-label='Studio Workspace'][title='Studio Workspace']"
-      assert_select "[data-flat-pack--button-dropdown-target='trigger'] span.hidden.md\\:inline-block.max-w-\\[9rem\\]", text: "Studio Workspace"
-      assert_select "[data-flat-pack--button-dropdown-target='trigger'] span.md\\:hidden", text: "SW"
+      assert_select "[data-flat-pack--button-dropdown-target='trigger'][data-fp-style='default']"
+      assert_select "[data-flat-pack--button-dropdown-target='trigger'] .fp-button__leading", text: "SW"
+      assert_select "[data-flat-pack--button-dropdown-target='trigger'] span.max-w-\\[9rem\\].truncate", text: "Studio Workspace"
       assert_select "button[role='menuitem']", text: /Client Alpha/
     end
-    assert_select ".rs-root-switch-compact--button.rs-root-switch-compact--below-md"
+    assert_select ".rs-root-switch-compact", count: 0
     assert_select "button[aria-label='Alerts']"
 
     assert_select "form[action*='root_switch'] input[name='root_switch[root_recording_id]']", minimum: 1

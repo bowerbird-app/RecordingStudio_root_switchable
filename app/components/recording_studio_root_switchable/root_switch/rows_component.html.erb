@@ -13,7 +13,7 @@
   <% end %>
   <% if offer&.modal? %>
     <noscript>
-      <style>.rs-new-root-button { display: none !important; }</style>
+      <style>.rs-new-root-button { display: none; }</style>
       <%= render FlatPack::Button::DropdownItem::Component.new(
         text: offer.label,
         icon: offer.icon.presence,
@@ -28,10 +28,12 @@
       data: { modal_id: offer.modal_id }
     ) %>
   <% elsif offer&.disabled? %>
-    <div class="<%= item_classes %> cursor-not-allowed opacity-60" role="menuitem" aria-disabled="true">
-      <%= render RecordingStudioRootSwitchable::RootSwitch::NewRootLabelComponent.new(label: offer.label, icon: offer.icon) %>
-      <span class="text-xs text-(--surface-muted-content-color)"><%= offer.disabled_reason %></span>
-    </div>
+    <%= render FlatPack::Button::DropdownItem::Component.new(
+      text: offer.label,
+      icon: offer.icon.presence,
+      disabled: true,
+      description: offer.disabled_reason
+    ) %>
   <% elsif menu_rows.new_root_path.present? %>
     <%= render FlatPack::Button::DropdownItem::Component.new(
       text: menu_rows.new_root_label,
