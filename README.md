@@ -1203,10 +1203,19 @@ Filtering rules (such as which root types are switchable) belong in scope config
 
 The switch page sets `content_for :title` from page copy and calls
 `flat_pack_page_nav` with a Spec block: `with_back`, and `with_close` when
-the return URL is present. `recording_studio/default_layout` draws one
-heading, the top nav, and flash. A host layout that replaces the default has
-to render those slots. Load `flat_pack/variables`, `flat_pack/application`,
-and `flat_pack/rich_text` before the host Tailwind sheet.
+the return URL is present. It also sets `content_for :page_width` to `wide`.
+`recording_studio/default_layout` draws one heading, the top nav, and flash
+inside that Flatpack page width, so the close control, the title, and the
+primary action share one measure. The list sits in column 1 of a Flatpack
+grid with `cols: 2`. From the `md` breakpoint the grid is two columns and
+column 2 is empty. Below `md` the grid is one column and the list uses the
+full width of the page. A host layout that replaces the default has to
+render `:title`, flash, and `flat_pack_page_nav_tag`. Read
+`content_for(:page_width)` in that layout when the header should use the
+same width as the list. Load `flat_pack/variables`, `flat_pack/application`,
+and `flat_pack/rich_text` before the host Tailwind sheet. The grid classes
+live in Flatpack, so this page does not add a gem stylesheet and does not
+need a Tailwind scan of the gem views.
 
 ### Interface text
 

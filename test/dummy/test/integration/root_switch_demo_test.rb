@@ -121,6 +121,7 @@ class RootSwitchDemoTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Client Alpha"
     assert_operator response.body.index("Studio Workspace"), :<, response.body.index("Client Alpha")
     refute_includes response.body, "max-w-3xl"
+    assert_switch_page_uses_wide_two_column_grid(response.body)
     assert_select "a[href*='/v1/new_root'][href*='type=Workspace']", text: "New workspace", minimum: 1
     assert_select "a[href*='/v1/new_root'][href*='type=Workspace'] svg path[d*='M12 4.5v15m7.5-7.5h-15']", minimum: 1
     assert_flatpack_switch_page(response.body)
@@ -367,6 +368,29 @@ class RootSwitchDemoTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  # The default layout reads content_for :page_width. Close, the title, and
+  # the list share that Flatpack page. The list is the only grid item.
+  def assert_switch_page_uses_wide_two_column_grid(body)
+    document = Nokogiri::HTML(body)
+    page = document.at_css('[data-fp-page-layout-width="wide"]')
+    assert page, "expected the switch page to use Flatpack page width wide"
+
+    assert page.at_css(".fp-page-layout-top-nav-column nav.flat-pack-page-nav a[aria-label='Close']")
+    assert page.at_css(".fp-layout-column h1")
+    assert page.at_css(".fp-page-layout-top-nav-column a, .fp-page-layout-top-nav-column button")
+
+    grid = page.at_css(".fp-page-layout-main .grid")
+    assert grid
+    classes = grid["class"].split
+    assert_includes classes, "grid-cols-1"
+    assert_includes classes, "md:grid-cols-2"
+    assert_includes classes, "items-start"
+
+    items = grid.css("> .fp-grid__item")
+    assert_equal 1, items.size
+    assert items.first.at_css(".fp-card"), "expected the root list card in column 1"
+  end
 
   # Card fill is background:/border:/shadow:, not style:. PageNav close is
   # Spec with_close when return_anchor_url is present.

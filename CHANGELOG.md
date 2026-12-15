@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The full-screen switch page sets `content_for :page_width` to `wide` and
+  places the root list in column 1 of a Flatpack grid (`cols: 2`). From the
+  `md` breakpoint the grid is two columns. Below `md` it stays one column.
+  Column 2 is empty. Close, the title, and the primary action share that
+  page width on `recording_studio/default_layout`.
+
+### Upgrade Notes
+- No migration. No public API change. No gem stylesheet.
+- Hosts on `recording_studio/default_layout` pick this up from the gem view.
+- A replacement layout should read `content_for(:page_width)` when the
+  header should match the list width.
+- A host that overrides `root_switches/show` keeps its own markup.
+
 ## [0.19.0] - 2026-12-01
 
 ### Changed
