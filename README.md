@@ -19,6 +19,24 @@ It lets a host app resolve and persist a current root recording per actor, per d
 
 This addon was derived from the Recording Studio gem template and keeps the same engine-oriented structure, dummy app workflow, install generator, migration generator, and FlatPack-first UI conventions while replacing the template sample feature with root-switching behavior.
 
+## Upgrading to 0.20.0
+
+No migration. No public API change. No gem stylesheet.
+
+The full-screen switch page sets `content_for :page_width` to `wide` and
+places the root list in column 1 of a Flatpack grid (`cols: 2`). From the
+`md` breakpoint the grid is two columns. Below `md` it stays one column.
+Column 2 is empty. On `recording_studio/default_layout`, close, the title,
+and the primary action share that page width.
+
+A replacement layout should read `content_for(:page_width)` when the header
+should match the list width. A host that overrides `root_switches/show`
+keeps its own markup.
+
+```ruby
+gem "recording_studio_root_switchable", "~> 0.20.0"
+```
+
 ## Upgrading to 0.19.0
 
 No migration from this gem. Require `flat_pack` `>= 0.2.7`, `< 1.0`.
@@ -804,6 +822,9 @@ import "@hotwired/turbo-rails"
 ## What changed since 0.3.1 (release notes)
 
 Short summaries; full detail is in [`CHANGELOG.md`](CHANGELOG.md).
+
+### 0.20.0
+- The full-screen switch page uses Flatpack page width `wide` and a two-column grid from the `md` breakpoint. The root list is column 1. Column 2 is empty. Below `md` the list stays one column. No migration. No gem stylesheet.
 
 ### 0.19.0
 - Require `flat_pack` `>= 0.2.7`, `< 1.0`. Development and dummy pins move to FlatPack `v0.2.7`. Compact mode uses Flatpack `icon_only`, the leading avatar slot, and `round: true`. `:bare` is the quiet `ghost` style. The gem stylesheet is gone. A disabled new-root row is a Flatpack dropdown item with `description:`. No migration.
