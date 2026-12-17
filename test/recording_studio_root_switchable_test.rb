@@ -258,6 +258,9 @@ class RecordingStudioRootSwitchableTest < Minitest::Test
     refute_includes view_source, "FlatPack::PageNav::Component"
     refute_includes view_source, "FlatPack::PageTitle::Component"
     refute_includes view_source, "FlatPack::Breadcrumb::Component"
+    assert_includes view_source, 'content_for :page_width, "wide"'
+    assert_includes view_source, "FlatPack::Grid::Component.new(cols: 2, gap: :lg, align: :start)"
+    assert_includes view_source, "FlatPack::Grid::Item.new"
     assert_includes view_source, 'class="flex w-full flex-col gap-6"'
     refute_includes view_source, "max-w-3xl"
     assert_includes view_source, "register_page_nav(@new_root_label, @new_root_path, role: :primary, icon: @new_root_icon)"
