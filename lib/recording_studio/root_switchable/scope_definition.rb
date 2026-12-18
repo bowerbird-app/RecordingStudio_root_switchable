@@ -110,6 +110,10 @@ module RecordingStudio
         false
       end
 
+      def default_access_check?
+        access_check == method(:default_access_allowed?)
+      end
+
       def valid?(**)
         !!resolve_callable(validity_check, **)
       rescue StandardError => e

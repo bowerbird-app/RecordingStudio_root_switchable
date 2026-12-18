@@ -12,6 +12,21 @@ module RecordingStudio
         end
 
         def call
+          cache_key = Current.request_cache_key(scope_key: @scope_key, actor: @actor, device_key: @device_key)
+          cached = Current.cached_resolution_for(cache_key)
+          if cached
+            assign_current(scope: cached.scope, root_recording: cached.root_recording, selection: cached.selection)
+            return cached
+          end
+
+          result = resolve_uncached
+          Current.store_resolution(cache_key, result)
+          result
+        end
+
+        private
+
+        def resolve_uncached
           resolved_scope = scope_context.resolve_scope
 
           return empty_result unless resolved_scope
@@ -46,8 +61,6 @@ module RecordingStudio
             selection: selection
           )
         end
-
-        private
 
         def empty_result
           assign_current(scope: nil, root_recording: nil, selection: nil)

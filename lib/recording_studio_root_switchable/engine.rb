@@ -16,6 +16,10 @@ module RecordingStudioRootSwitchable
       config.to_prepare { RecordingStudioRootSwitchable::Metrics.register! }
     end
 
+    initializer "recording_studio_root_switchable.request_cache" do
+      config.to_prepare { RecordingStudio::RootSwitchable::RequestCache.install! }
+    end
+
     initializer "recording_studio_root_switchable.load_config" do |app|
       yaml_config = RecordingStudioRootSwitchable::Engine.load_yaml_config(app)
       if yaml_config

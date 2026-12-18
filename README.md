@@ -19,6 +19,25 @@ It lets a host app resolve and persist a current root recording per actor, per d
 
 This addon was derived from the Recording Studio gem template and keeps the same engine-oriented structure, dummy app workflow, install generator, migration generator, and FlatPack-first UI conventions while replacing the template sample feature with root-switching behavior.
 
+## Upgrading to 0.21.0
+
+No migration. No public API change.
+
+The default access check loads authorized root ids in one query when
+Recording Studio Accessible implements `authorized_root_recording_ids`.
+A custom `available_roots` lambda uses that same check. A custom
+`access_check` still runs once per root. A root where the actor only has
+a grant on a child recording stays out of the switcher.
+
+`resolve_current_root` keeps its result for the same actor, device, and
+scope for the rest of the request. Switching roots, pruning a selection,
+or creating a root recording or access grant drops that memo before the
+next read.
+
+```ruby
+gem "recording_studio_root_switchable", "~> 0.21.0"
+```
+
 ## Upgrading to 0.20.0
 
 No migration. No public API change. No gem stylesheet.
@@ -823,6 +842,9 @@ import "@hotwired/turbo-rails"
 
 Short summaries; full detail is in [`CHANGELOG.md`](CHANGELOG.md).
 
+### 0.21.0
+- Default access checks use Accessible `authorized_root_recording_ids` in one query when that API exists, including a custom `available_roots` list. A custom `access_check` stays per root. Child-only grants still do not make the root switchable. `resolve_current_root` is memoized per actor, device, and scope for the request, and a switch, prune, or new root drops the memo. No migration.
+
 ### 0.20.0
 - The full-screen switch page uses Flatpack page width `wide` and a two-column grid from the `md` breakpoint. The root list is column 1. Column 2 is empty. Below `md` the list stays one column. No migration. No gem stylesheet.
 
@@ -1340,9 +1362,19 @@ Scope keys are host-defined identifiers such as `workspace`, `team`, or `account
 
 Switchable roots must be valid RecordingStudio 4.0 root recordings. By default,
 the available root list comes from
-`RecordingStudioAccessible.root_recordings_for(actor:, minimum_role: :view)` and
-each candidate is revalidated through RecordingStudio's public root APIs before
-it can become current.
+`RecordingStudioAccessible.root_recordings_for(actor:, minimum_role: :view)`.
+That list can include a root where the actor only has a child grant. The
+default access check drops those roots. When Accessible implements
+`authorized_root_recording_ids`, the check is one query for every candidate.
+A custom `access_check` still runs once per root. Each candidate is also
+revalidated through RecordingStudio's public root APIs before it can become
+current.
+
+Repeated `resolve_current_root` calls in one request reuse the first result
+when the actor, device, and scope are unchanged. The memo is keyed by those
+three, so a second actor or device in the same request does not see the
+first result. Switching, pruning a selection, or creating a root recording
+or access grant clears it immediately.
 
 ## Public API
 
@@ -1367,7 +1399,7 @@ RecordingStudio::RootSwitchable.resolve_current_root(
 - selections record `last_used_at` so host apps can inspect recent usage
 - saved selections are invalidated when they fall out of scope or fail access/validity checks
 - fallback uses the configured default root for the active scope, then the first available root
-- default access checks use `RecordingStudioAccessible.authorized?`
+- default access checks use `RecordingStudioAccessible.authorized_root_recording_ids` when Accessible supports it, otherwise `authorized?` per root
 - the mounted switch page requires Accessible `:view` on the current root (fail closed if Accessible is missing); a signed-in actor is not enough
 
 ## Mounted engine routes
