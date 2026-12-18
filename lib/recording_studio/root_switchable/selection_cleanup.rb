@@ -9,9 +9,11 @@ module RecordingStudio
       def prune_orphaned!(limit: 500)
         return 0 unless defined?(RecordingStudio::RootSwitchable::Selection)
 
-        prune_relation(
+        removed = prune_relation(
           RecordingStudio::RootSwitchable::Selection.order(:updated_at).limit(limit)
         )
+        Current.clear_request_caches!
+        removed
       end
 
       def prune_for_actor_device!(actor:, device_key:, scope_key: nil, available_root_ids: nil)
@@ -20,13 +22,15 @@ module RecordingStudio
         relation = scoped_relation(actor: actor, device_key: device_key, scope_key: scope_key)
         allowed_ids = Array(available_root_ids).map(&:to_s)
 
-        prune_relation(relation) do |selection|
+        removed = prune_relation(relation) do |selection|
           if available_root_ids
             allowed_ids.include?(selection.root_recording_id.to_s)
           else
             selection_still_valid?(selection)
           end
         end
+        Current.clear_request_caches!
+        removed
       end
 
       def scoped_relation(actor:, device_key:, scope_key:)

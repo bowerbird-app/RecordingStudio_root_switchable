@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-18
+
+### Changed
+- The default root access check uses
+  `RecordingStudioAccessible.authorized_root_recording_ids` once per request
+  when Accessible supports that query. Custom `available_roots` lambdas use
+  the same check. A custom `access_check` still runs once per root. Roots
+  where the actor only has a child grant stay excluded.
+- `resolve_current_root` reuses its result for the same actor, device, and
+  scope within one request. A switch, a pruned selection, or a new root
+  recording or access grant clears that memo before the next read.
+
+### Upgrade Notes
+- No migration. No public API change.
+- Hosts on Accessible before `authorized_root_recording_ids` keep the
+  per-root `authorized?` check.
+- A custom authorization service that does not implement the root-id query
+  keeps the per-root check. `authorized_root_recording_ids_supported?`
+  reports that.
+
 ## [0.20.0] - 2026-12-17
 
 ### Changed
@@ -942,7 +962,8 @@ the dummy database, and Tailwind when they are already usable.
 - RecordingStudioAccessible integration for default access checks
 - Dummy app coverage for multiple scopes and fallback behavior
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.20.0...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.21.0...HEAD
+[0.21.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.17.0...v0.18.0

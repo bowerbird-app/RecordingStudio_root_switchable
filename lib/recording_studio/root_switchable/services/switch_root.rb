@@ -13,6 +13,7 @@ module RecordingStudio
         end
 
         def call
+          Current.clear_request_caches!
           scope = nil
           roots = []
 
@@ -40,6 +41,7 @@ module RecordingStudio
             root_recording: root_recording,
             scope_key: scope.key
           )
+          Current.clear_request_caches!
 
           assign_current(scope: scope, root_recording: root_recording, selection: selection)
 

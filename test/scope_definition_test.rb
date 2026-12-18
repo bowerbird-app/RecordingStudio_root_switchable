@@ -12,6 +12,14 @@ class ScopeDefinitionTest < Minitest::Test
 
     assert_empty scope.available_roots_for(actor: Object.new)
     refute scope.allowed?(actor: Object.new, recording: Object.new)
+    assert scope.default_access_check?
+  end
+
+  def test_replacing_access_check_is_not_the_default
+    scope = RecordingStudio::RootSwitchable::ScopeDefinition.new(:roots)
+    scope.access_check = ->(**) { true }
+
+    refute scope.default_access_check?
   end
 
   def test_default_validity_uses_recording_studio_root_recording_api

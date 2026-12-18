@@ -34,6 +34,8 @@ module RecordingStudio
       validate :actor_presence_matches_configuration
 
       before_validation :normalize_attributes
+      after_save :expire_request_caches
+      after_destroy :expire_request_caches
 
       class << self
         def lookup(actor:, device_key:, scope_key:)
@@ -101,6 +103,10 @@ module RecordingStudio
       end
 
       private
+
+      def expire_request_caches
+        Current.clear_request_caches!
+      end
 
       def normalize_attributes
         self.device_key = device_key.to_s.strip.slice(0, DEVICE_KEY_MAX_LENGTH)
