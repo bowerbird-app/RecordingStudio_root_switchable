@@ -37,5 +37,7 @@ class RootSwitchDropdownTest < ActionDispatch::IntegrationTest
     assert_select "form[action*='root_switch'] input[name='root_switch[root_recording_id]']", minimum: 1
     assert_select "form[action*='root_switch'] input[name='root_switch[return_to]'][value='/config']", minimum: 1
     assert_select "form[action*='root_switch'] input[name='_method'][value='patch']", minimum: 1
+    assert_select "form[action*='root_switch'] button[type='submit'][data-fp-page-transition='clear']", minimum: 1
+    assert_select "a[role='menuitem'][data-fp-page-transition]", count: 0
   end
 end

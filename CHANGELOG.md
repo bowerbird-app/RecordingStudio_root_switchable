@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Workspace switch rows in the dropdown and collapsed list, and each
+  switch form on the full-screen switch page, set
+  `data-fp-page-transition="clear"`. Hosts with
+  `layout_page_transition = :clear` clear the layout while the `PATCH`
+  switch is in flight, including same-URL redirects. The New workspace
+  item does not set the attribute.
+
 ## [0.21.0] - 2026-12-18
 
 ### Changed

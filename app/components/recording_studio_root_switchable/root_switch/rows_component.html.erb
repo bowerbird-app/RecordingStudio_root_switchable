@@ -3,7 +3,8 @@
     text: row.label,
     url: menu_rows.form_action,
     method: :patch,
-    params: menu_rows.form_params_for(row)
+    params: menu_rows.form_params_for(row),
+    data: { fp_page_transition: "clear" }
   ) %>
 <% end %>
 <% offer = menu_rows.new_root_offer %>

@@ -124,6 +124,8 @@ class RootSwitchDemoTest < ActionDispatch::IntegrationTest
     assert_switch_page_uses_wide_two_column_grid(response.body)
     assert_select "a[href*='/v1/new_root'][href*='type=Workspace']", text: "New workspace", minimum: 1
     assert_select "a[href*='/v1/new_root'][href*='type=Workspace'] svg path[d*='M12 4.5v15m7.5-7.5h-15']", minimum: 1
+    assert_select "a[href*='/v1/new_root'][href*='type=Workspace'][data-fp-page-transition]", count: 0
+    assert_select "form[action*='root_switch'][data-fp-page-transition='clear']", minimum: 1
     assert_flatpack_switch_page(response.body)
   end
 
@@ -185,6 +187,10 @@ class RootSwitchDemoTest < ActionDispatch::IntegrationTest
       "#root-switch-host-menu .fp-menu-collapse__items a[href*='/workspaces/new'] " \
       "svg path[d*='M12 4.5v15m7.5-7.5h-15']",
       minimum: 1
+    )
+    assert_select(
+      "#root-switch-host-menu .fp-menu-collapse__items a[href*='/workspaces/new'][data-fp-page-transition]",
+      count: 0
     )
   end
 
