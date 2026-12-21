@@ -19,6 +19,23 @@ It lets a host app resolve and persist a current root recording per actor, per d
 
 This addon was derived from the Recording Studio gem template and keeps the same engine-oriented structure, dummy app workflow, install generator, migration generator, and FlatPack-first UI conventions while replacing the template sample feature with root-switching behavior.
 
+## Upgrading to 0.22.0
+
+No migration. No public API change.
+
+Switch rows in the dropdown and collapsed list, and each switch form on
+the full-screen switch page, set `data-fp-page-transition="clear"`.
+Hosts with `layout_page_transition = :clear` clear the layout while the
+`PATCH` switch is in flight, including same-URL redirects. The New
+workspace item does not set the attribute.
+
+A host that overrides `root_switches/show` or the switcher rows keeps
+its own markup.
+
+```ruby
+gem "recording_studio_root_switchable", "~> 0.22.0"
+```
+
 ## Upgrading to 0.21.0
 
 No migration. No public API change.
@@ -842,8 +859,8 @@ import "@hotwired/turbo-rails"
 
 Short summaries; full detail is in [`CHANGELOG.md`](CHANGELOG.md).
 
-### Unreleased
-- Switch rows and the full-screen switch forms set `data-fp-page-transition="clear"`. The New workspace item does not.
+### 0.22.0
+- Switch rows and the full-screen switch forms set `data-fp-page-transition="clear"`. The New workspace item does not. No migration. No public API change.
 
 ### 0.21.0
 - Default access checks use Accessible `authorized_root_recording_ids` in one query when that API exists, including a custom `available_roots` list. A custom `access_check` stays per root. Child-only grants still do not make the root switchable. `resolve_current_root` is memoized per actor, device, and scope for the request, and a switch, prune, or new root drops the memo. No migration.

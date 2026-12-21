@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-22
+
 ### Changed
 - Workspace switch rows in the dropdown and collapsed list, and each
   switch form on the full-screen switch page, set
@@ -14,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `layout_page_transition = :clear` clear the layout while the `PATCH`
   switch is in flight, including same-URL redirects. The New workspace
   item does not set the attribute.
+
+### Upgrade Notes
+- No migration. No public API change.
+- Hosts that use the gem dropdown, collapsed list, or switch page pick
+  up `data-fp-page-transition="clear"` from the gem markup.
+- A host that overrides `root_switches/show` or the switcher rows keeps
+  its own markup.
 
 ## [0.21.0] - 2026-12-18
 
@@ -970,7 +979,8 @@ the dummy database, and Tailwind when they are already usable.
 - RecordingStudioAccessible integration for default access checks
 - Dummy app coverage for multiple scopes and fallback behavior
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.21.0...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.22.0...HEAD
+[0.22.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.18.0...v0.19.0
