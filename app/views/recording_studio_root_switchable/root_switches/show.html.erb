@@ -59,7 +59,7 @@
                       size: :sm
                     ) %>
                   <% else %>
-                    <%= form_with url: root_switch_path(scope: @scope.key), method: :patch, local: true do %>
+                    <%= form_with url: root_switch_path(scope: @scope.key), method: :patch, local: true, data: { fp_page_transition: "clear" } do %>
                       <%= hidden_field_tag "root_switch[root_recording_id]", root_recording.id %>
                       <% if @safe_return_to.present? %>
                         <%= hidden_field_tag "root_switch[return_to]", @safe_return_to %>

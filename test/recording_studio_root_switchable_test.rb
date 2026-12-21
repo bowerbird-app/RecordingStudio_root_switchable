@@ -299,7 +299,7 @@ class RecordingStudioRootSwitchableTest < Minitest::Test
     assert_includes view_source, "FlatPack::List::Component"
     assert_includes view_source, "FlatPack::List::Item.new"
     assert_includes view_source, "hover: true"
-    assert_includes view_source, "form_with url: root_switch_path(scope: @scope.key), method: :patch, local: true"
+    assert_includes view_source, "form_with url: root_switch_path(scope: @scope.key), method: :patch, local: true, data: { fp_page_transition: \"clear\" }"
     assert_includes view_source, 'hidden_field_tag "root_switch[return_to]", @safe_return_to'
     assert_includes view_source, "FlatPack::Button::Component"
     assert_includes view_source, "text: @page_copy.fetch(:switch_action_label)"

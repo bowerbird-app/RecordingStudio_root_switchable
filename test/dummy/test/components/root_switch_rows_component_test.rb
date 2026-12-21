@@ -17,6 +17,8 @@ class RootSwitchRowsComponentTest < ViewComponent::TestCase
     assert_equal "alpha", alpha.at_css("input[name='root_switch[root_recording_id]']")["value"]
     assert_equal "/placements", alpha.at_css("input[name='root_switch[return_to]']")["value"]
     assert_equal "Client Alpha", alpha.at_css("button[type='submit'][role='menuitem'] span.flex-1").text.strip
+    assert_equal "clear", alpha.at_css("button[type='submit'][role='menuitem']")["data-fp-page-transition"]
+    assert_equal "clear", beta.at_css("button[type='submit'][role='menuitem']")["data-fp-page-transition"]
     assert_equal "beta", beta.at_css("input[name='root_switch[root_recording_id]']")["value"]
     assert_nil fragment.at_css("input[name='root_switch[root_recording_id]'][value='studio']")
     assert_nil fragment.at_css("[role='separator']")
@@ -46,6 +48,8 @@ class RootSwitchRowsComponentTest < ViewComponent::TestCase
     assert_includes link.text, "New workspace"
     assert link.at_css("svg path[d*='M12 4.5v15m7.5-7.5h-15']")
     assert_equal "true", link["data-flat-pack-dropdown-item"]
+    assert_nil link["data-fp-page-transition"]
+    assert_equal "clear", form_for("alpha").at_css("button[type='submit']")["data-fp-page-transition"]
   end
 
   test "a blank new-root icon draws the label without an icon" do
@@ -85,6 +89,7 @@ class RootSwitchRowsComponentTest < ViewComponent::TestCase
     assert_equal "menuitem", button["role"]
     assert_equal "recording-studio-new-root-studio", button["data-modal-id"]
     assert_equal "true", button["data-flat-pack-dropdown-item"]
+    assert_nil button["data-fp-page-transition"]
     assert_nil button["href"]
     assert_includes button.text, "New…"
     assert button.at_css("svg path[d*='M12 4.5v15m7.5-7.5h-15']")
@@ -106,6 +111,7 @@ class RootSwitchRowsComponentTest < ViewComponent::TestCase
     reason = fragment.at_css("##{row['aria-describedby']}")
 
     assert_equal "true", row["data-flat-pack-dropdown-item"]
+    assert_nil row["data-fp-page-transition"]
     assert_includes row["class"].split, "cursor-not-allowed"
     assert_includes row.text, "New workspace"
     assert_equal "Not available on this plan.", reason.text.strip
@@ -133,9 +139,14 @@ class RootSwitchRowsComponentTest < ViewComponent::TestCase
     assert_equal "patch", form.at_css("input[name='_method']")["value"]
     assert_equal "alpha", form.at_css("input[name='root_switch[root_recording_id]']")["value"]
     assert_equal "/placements", form.at_css("input[name='root_switch[return_to]']")["value"]
-    assert_includes form.at_css("button[type='submit'][role='menuitem']").text, "Client Alpha"
+    switch_button = form.at_css("button[type='submit'][role='menuitem']")
+    new_workspace = items.at_css("a[role='menuitem'][href='/workspaces/new']")
+
+    assert_includes switch_button.text, "Client Alpha"
+    assert_equal "clear", switch_button["data-fp-page-transition"]
     assert items.at_css("[role='separator']")
-    assert items.at_css("a[role='menuitem'][href='/workspaces/new'] svg")
+    assert new_workspace.at_css("svg")
+    assert_nil new_workspace["data-fp-page-transition"]
     assert_nil items.at_css("input[value='studio']")
   end
 

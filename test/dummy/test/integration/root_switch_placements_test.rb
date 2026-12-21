@@ -37,6 +37,7 @@ class RootSwitchPlacementsTest < ActionDispatch::IntegrationTest
       assert_select ".fp-menu-collapse", count: 0
       assert_switch_form "Client Alpha"
       assert_switch_form "Client Beta"
+      assert_select "form[action*='root_switch'] button[type='submit'][data-fp-page-transition='clear']", minimum: 1
       assert_select "button[role='menuitem']", text: "Studio Workspace", count: 0
     end
 
@@ -45,6 +46,7 @@ class RootSwitchPlacementsTest < ActionDispatch::IntegrationTest
       assert_select "[role='menuitem']", text: "Duplicate"
       assert_select ".fp-menu-collapse__label", text: "Studio Workspace"
       assert_switch_form "Client Alpha"
+      assert_select ".fp-menu-collapse__items form[action*='root_switch'] button[type='submit'][data-fp-page-transition='clear']", minimum: 1
       assert_select "button[role='menuitem']", text: "Studio Workspace", count: 0
     end
 
@@ -58,6 +60,7 @@ class RootSwitchPlacementsTest < ActionDispatch::IntegrationTest
       assert_select ".fp-menu-collapse__label", text: "Studio Workspace"
       assert_switch_form "Client Alpha"
       assert_switch_form "Client Beta"
+      assert_select ".fp-menu-collapse__items form[action*='root_switch'] button[type='submit'][data-fp-page-transition='clear']", minimum: 1
       assert_select ".fp-button-dropdown", count: 0
     end
 

@@ -16,6 +16,8 @@ class RootSwitchDropdownComponentTest < ViewComponent::TestCase
     assert_nil trigger.at_css(".fp-button__leading")
     refute_includes trigger["class"].to_s, "max-md:sr-only"
     assert_includes rendered_content, "Client Alpha"
+    switch_button = Nokogiri::HTML5.fragment(rendered_content).at_css("button[type='submit'][role='menuitem']")
+    assert_equal "clear", switch_button["data-fp-page-transition"]
   end
 
   test "below_md is a responsive icon-only trigger with the avatar in the leading slot" do

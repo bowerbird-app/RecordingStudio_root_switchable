@@ -842,6 +842,9 @@ import "@hotwired/turbo-rails"
 
 Short summaries; full detail is in [`CHANGELOG.md`](CHANGELOG.md).
 
+### Unreleased
+- Switch rows and the full-screen switch forms set `data-fp-page-transition="clear"`. The New workspace item does not.
+
 ### 0.21.0
 - Default access checks use Accessible `authorized_root_recording_ids` in one query when that API exists, including a custom `available_roots` list. A custom `access_check` stays per root. Child-only grants still do not make the root switchable. `resolve_current_root` is memoized per actor, device, and scope for the request, and a switch, prune, or new root drops the memo. No migration.
 
@@ -1431,8 +1434,12 @@ recording_studio_root_switchable.root_switch_path(scope: "all_workspaces", retur
 
 The same accessible roots can sit in three places. Each one submits the existing
 switch update (`PATCH` `root_switch` with `root_recording_id` and a sanitized
-`return_to`). Recording Studio Accessible, `ScopeContext`, and `SwitchRoot` still
-decide which roots are allowed.
+`return_to`). Switch rows and the full-screen switch forms set
+`data-fp-page-transition="clear"` so a host with
+`layout_page_transition = :clear` clears the layout while that `PATCH` is in
+flight. The New workspace item does not set the attribute. Recording Studio
+Accessible, `ScopeContext`, and `SwitchRoot` still decide which roots are
+allowed.
 
 On its own, a FlatPack dropdown labelled with the current root. The menu items
 switch to the other accessible roots. When the scope has a creatable type, the
