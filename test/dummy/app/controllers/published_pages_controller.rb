@@ -4,7 +4,7 @@ class PublishedPagesController < ApplicationController
   skip_before_action :authenticate_user!
 
   def show
-    render plain: "published"
+    render plain: "published #{current_root_recordable.try(:name)}"
   end
 
   def missing

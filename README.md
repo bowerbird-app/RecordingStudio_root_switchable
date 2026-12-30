@@ -21,7 +21,8 @@ This addon was derived from the Recording Studio gem template and keeps the same
 
 ## Upgrading to 0.22.1
 
-No migration. Hosts do not need a code change.
+No migration. Signed-in hosts do not need a code change. Hosts that read
+`Current.device_key` for anonymous visitors should handle a nil value.
 
 The gem writes the device-key cookie only when a signed-in actor is present,
 or when a root switch needs a persisted key. Anonymous pages, 404s, and
@@ -29,6 +30,11 @@ redirects no longer send `Set-Cookie` for
 `recording_studio_root_switchable_device_key`. Signed-in requests keep the
 same cookie name, attributes, and one-year lifetime. An existing cookie is
 read and is not rewritten.
+
+Anonymous visitors who never switch now have a nil `Current.device_key`.
+Hosts that used that value as a visitor id, including a
+`RecordingStudio_conversions` `VisitorId` fallback, must not assume it is
+present.
 
 ```ruby
 gem "recording_studio_root_switchable", "~> 0.22.1"
@@ -875,7 +881,7 @@ import "@hotwired/turbo-rails"
 Short summaries; full detail is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ### 0.22.1
-- Device-key cookie is written only for a signed-in actor or a root switch. Anonymous responses no longer send `Set-Cookie` for that cookie. No migration. Hosts need no code change.
+- Device-key cookie is written only for a signed-in actor or a root switch. Anonymous responses no longer send `Set-Cookie` for that cookie. Anonymous visitors who never switch have a nil `Current.device_key`. No migration.
 
 ### 0.22.0
 - Switch rows and the full-screen switch forms set `data-fp-page-transition="clear"`. The New workspace item does not. No migration. No public API change.
@@ -1384,6 +1390,7 @@ Selections are remembered by `actor + device_key + scope_key`.
 - `device_key` is a generated random identifier stored in an encrypted cookie
 - the cookie is written when a signed-in actor is present, or when a root switch needs a persisted key
 - anonymous responses read an existing cookie and do not write a new one
+- anonymous visitors who never switch have a nil `Current.device_key`; do not treat that value as a visitor id
 - clearing cookies creates a new device context
 - the cookie does not replace authentication; access is revalidated against the current actor on every restore
 - production hosts enable `secure` cookies by default and should serve the mounted page over HTTPS

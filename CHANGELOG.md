@@ -18,15 +18,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Upgrade Notes
 - No migration.
-- Hosts do not need a code change. Signed-in requests still receive the same
-  cookie name, attributes, and one-year lifetime. An existing cookie is read
-  and is not rewritten.
+- Signed-in hosts do not need a code change. Signed-in requests still receive
+  the same cookie name, attributes, and one-year lifetime. An existing cookie
+  is read and is not rewritten.
 - `RecordingStudio::RootSwitchable::DeviceKey.read` returns the current cookie
   value or `nil` and never writes. `DeviceKey.fetch` still generates and
   persists a key when none exists.
 - Anonymous `current_device_key` is the existing cookie value, or `nil` when
   the browser has no cookie. A later anonymous root switch writes the cookie
   when `allow_anonymous_selections` is enabled.
+- Anonymous visitors who never switch now have a nil `Current.device_key`.
+  Hosts that used it as a visitor id, including a
+  `RecordingStudio_conversions` `VisitorId` fallback, must not assume the
+  value is present.
 
 ## [0.22.0] - 2026-12-22
 
