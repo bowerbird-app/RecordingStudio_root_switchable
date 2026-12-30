@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.22.1] - 2026-12-30
+
+### Fixed
+- `ControllerSupport` reads the device-key cookie on each request and writes
+  `recording_studio_root_switchable_device_key` only when a signed-in actor is
+  present, or when a root switch needs a persisted key. Anonymous responses no
+  longer send `Set-Cookie` for that cookie, so public pages, 404s, and
+  redirects can be cached at the edge.
+
+### Upgrade Notes
+- No migration.
+- Signed-in hosts do not need a code change. Signed-in requests still receive
+  the same cookie name, attributes, and one-year lifetime. An existing cookie
+  is read and is not rewritten.
+- `RecordingStudio::RootSwitchable::DeviceKey.read` returns the current cookie
+  value or `nil` and never writes. `DeviceKey.fetch` still generates and
+  persists a key when none exists.
+- Anonymous `current_device_key` is the existing cookie value, or `nil` when
+  the browser has no cookie. A later anonymous root switch writes the cookie
+  when `allow_anonymous_selections` is enabled.
+- Anonymous visitors who never switch now have a nil `Current.device_key`.
+  Hosts that used it as a visitor id, including a
+  `RecordingStudio_conversions` `VisitorId` fallback, must not assume the
+  value is present.
+
 ## [0.22.0] - 2026-12-22
 
 ### Changed
@@ -979,7 +1004,8 @@ the dummy database, and Tailwind when they are already usable.
 - RecordingStudioAccessible integration for default access checks
 - Dummy app coverage for multiple scopes and fallback behavior
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.22.0...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.22.1...HEAD
+[0.22.1]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.22.0...v0.22.1
 [0.22.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.19.0...v0.20.0

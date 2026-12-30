@@ -5,6 +5,7 @@ module RecordingStudioRootSwitchable
   class RootSwitchesController < ApplicationController
     before_action :set_scope
     before_action :authorize_page!
+    before_action :persist_recording_studio_device_key_for_switch, only: :update
     before_action :enforce_switch_rate_limit!, only: :update
 
     def show
