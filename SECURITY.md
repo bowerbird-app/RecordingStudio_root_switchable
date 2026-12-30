@@ -14,6 +14,8 @@ switch page, a dropdown component, and a list component for host menus. The main
 
 - CSRF protection is enabled on the engine application controller.
 - Device keys are stored in encrypted cookies with `httponly: true` forced.
+- The device-key cookie is written for a signed-in actor or a root switch.
+  Anonymous responses do not receive that `Set-Cookie`.
 - `secure` defaults on in production; install generator sets it from `Rails.env.production?`.
 - `same_site: :none` is only accepted when paired with secure cookies.
 - Redirect targets are sanitized to same-origin relative paths before host callbacks and before `redirect_to`.

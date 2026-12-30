@@ -33,6 +33,7 @@ These seeded credentials are for local demo use only.
 ## Useful Routes
 
 - `/` - dummy app home page and root-switch summary
+- `/published` - public page that includes root-switchable controller support without writing a device-key cookie for anonymous visitors
 - `/recording_studio` - mounted Recording Studio engine
 - `/recording_studio_accessible` - mounted Recording Studio Accessible engine
 - `/placements` - standalone switcher, compact `:bare` and `:button` initials controls, the same list inside a host menu, and a collapsing button group

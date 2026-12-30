@@ -49,6 +49,7 @@ module RecordingStudio
       end
 
       def recording_studio_switch_to_root!(root_recording, scope:)
+        persist_recording_studio_device_key_for_switch
         scope_key = scope.respond_to?(:key) ? scope.key : scope.to_s
         return recording_studio_switch_rate_limited(scope_key) unless recording_studio_switch_allowed?
 
@@ -104,7 +105,17 @@ module RecordingStudio
       end
 
       def fetch_recording_studio_device_key
-        RecordingStudio::RootSwitchable::DeviceKey.fetch(controller: self)
+        persist = RecordingStudio::RootSwitchable::Current.actor.present?
+        RecordingStudio::RootSwitchable::DeviceKey.resolve(controller: self, persist: persist)
+      rescue RecordingStudio::RootSwitchable::DeviceKey::Unavailable
+        nil
+      end
+
+      def persist_recording_studio_device_key_for_switch
+        persist = RecordingStudio::RootSwitchable::Current.actor.present? ||
+                  RecordingStudioRootSwitchable.configuration.allow_anonymous_selections
+        RecordingStudio::RootSwitchable::Current.device_key =
+          RecordingStudio::RootSwitchable::DeviceKey.resolve(controller: self, persist: persist)
       rescue RecordingStudio::RootSwitchable::DeviceKey::Unavailable
         nil
       end

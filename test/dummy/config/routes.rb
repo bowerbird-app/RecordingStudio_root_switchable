@@ -24,6 +24,9 @@ Rails.application.routes.draw do
   get "teams/new", to: "teams#new", as: :new_team
   post "teams", to: "teams#create", as: :teams
   get "upgrade", to: "upgrades#show", as: :upgrade
+  get "published", to: "published_pages#show", as: :published
+  get "published/missing", to: "published_pages#missing"
+  get "published/bounce", to: "published_pages#bounce"
   get "setup", to: "home#setup"
   get "config", to: "home#configuration"
   get "usage", to: "home#usage"

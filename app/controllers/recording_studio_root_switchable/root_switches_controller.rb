@@ -12,6 +12,7 @@ module RecordingStudioRootSwitchable
     end
 
     def update
+      persist_recording_studio_device_key_for_switch
       result = RecordingStudio::RootSwitchable::Services::SwitchRoot.call(
         controller: self,
         actor: RecordingStudio::RootSwitchable::Current.actor,
