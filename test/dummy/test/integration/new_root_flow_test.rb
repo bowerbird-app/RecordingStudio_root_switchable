@@ -53,7 +53,7 @@ class NewRootFlowTest < ActionDispatch::IntegrationTest
     get "/recording_studio_root_switchable/v1/new_root",
         params: { scope: "studio", type: "Team", return_to: "/placements" }
 
-    assert_redirected_to "/upgrade"
+    assert_redirected_to "/upgrade?return_to=%2Fplacements"
     follow_redirect!
     assert_response :success
     assert_includes response.body, "Teams are full on this plan."
