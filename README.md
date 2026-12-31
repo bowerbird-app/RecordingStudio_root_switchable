@@ -19,6 +19,20 @@ It lets a host app resolve and persist a current root recording per actor, per d
 
 This addon was derived from the Recording Studio gem template and keeps the same engine-oriented structure, dummy app workflow, install generator, migration generator, and FlatPack-first UI conventions while replacing the template sample feature with root-switching behavior.
 
+## Upgrading to 0.23.0
+
+No migration. No public API change. No host-app change.
+
+Development and dummy pins move to Recording Studio `v7.17.0` (`~> 7.17`),
+FlatPack `v0.5.42` (`~> 0.5`), Accessible `v0.71.0` (`~> 0.71`), Cache
+`v0.11.0` (`~> 0.11`), Metrics `v0.12.0` (`~> 0.12`), and Trashable
+`v1.3.4` (`~> 1.3`, `require: false`). Published gemspec floors are
+unchanged. `view_component` stays `4.19.0`.
+
+```ruby
+gem "recording_studio_root_switchable", "~> 0.23.0"
+```
+
 ## Upgrading to 0.22.1
 
 No migration. Signed-in hosts do not need a code change. Hosts that read
@@ -880,6 +894,9 @@ import "@hotwired/turbo-rails"
 
 Short summaries; full detail is in [`CHANGELOG.md`](CHANGELOG.md).
 
+### 0.23.0
+- Development and dummy pins: Recording Studio `v7.17.0`, FlatPack `v0.5.42`, Accessible `v0.71.0`, Cache `v0.11.0`, Metrics `v0.12.0`, Trashable `v1.3.4`. Gemspec floors are unchanged. Lockfile-only security updates. No migration. No public API change.
+
 ### 0.22.1
 - Device-key cookie is written only for a signed-in actor or a root switch. Anonymous responses no longer send `Set-Cookie` for that cookie. Anonymous visitors who never switch have a nil `Current.device_key`. No migration.
 
@@ -981,15 +998,15 @@ Short summaries; full detail is in [`CHANGELOG.md`](CHANGELOG.md).
 Add the gems to your host app:
 
 ```ruby
-gem "recording_studio", "~> 7.8", github: "bowerbird-app/RecordingStudio", tag: "v7.8.0"
-gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.7"
+gem "recording_studio", "~> 7.17", github: "bowerbird-app/RecordingStudio", tag: "v7.17.0"
+gem "flat_pack", "~> 0.5", github: "bowerbird-app/flatpack", tag: "v0.5.42"
 gem "view_component", "4.19.0"
-gem "recording_studio_accessible", "~> 0.56", github: "bowerbird-app/RecordingStudio_accessible", tag: "v0.56.0"
-gem "recording_studio_trashable", "~> 1.2", github: "bowerbird-app/RecordingStudio_trashable",
-                                            tag: "v1.2.3", require: false
-gem "recording_studio_cache", "~> 0.8", github: "bowerbird-app/RecordingStudio_cache", tag: "v0.8.0"
-gem "recording_studio_metrics", "~> 0.10", github: "bowerbird-app/RecordingStudio_metrics", tag: "v0.10.0"
-gem "recording_studio_root_switchable", "~> 0.19.0"
+gem "recording_studio_accessible", "~> 0.71", github: "bowerbird-app/RecordingStudio_accessible", tag: "v0.71.0"
+gem "recording_studio_trashable", "~> 1.3", github: "bowerbird-app/RecordingStudio_trashable",
+                                            tag: "v1.3.4", require: false
+gem "recording_studio_cache", "~> 0.11", github: "bowerbird-app/RecordingStudio_cache", tag: "v0.11.0"
+gem "recording_studio_metrics", "~> 0.12", github: "bowerbird-app/RecordingStudio_metrics", tag: "v0.12.0"
+gem "recording_studio_root_switchable", "~> 0.23.0"
 ```
 
 Then run:

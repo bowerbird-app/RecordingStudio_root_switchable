@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-31
+
+### Changed
+- Development and dummy pins move to Recording Studio `v7.17.0` (`~> 7.17`),
+  FlatPack `v0.5.42` (`~> 0.5`), Accessible `v0.71.0` (`~> 0.71`), Cache
+  `v0.11.0` (`~> 0.11`), Metrics `v0.12.0` (`~> 0.12`), and Trashable `v1.3.4`
+  (`~> 1.3`, `require: false`). Published gemspec ranges already accept these
+  tags. Runtime gemspec floors are unchanged. `view_component` stays `4.19.0`.
+- `.ruby-version` and `test/dummy/.ruby-version` move from `3.3.6` to `3.3.14`.
+
+### Upgrade Notes
+- No migration from this gem. No public API change. No host-app change.
+- Hosts that install from the gemspec keep the same runtime floors:
+  `recording_studio` `>= 7.0`, `< 8.0`; `flat_pack` `>= 0.2.7`, `< 1.0`;
+  Accessible `>= 0.44.0`, `< 1.0`; Cache `>= 0.5`, `< 1.0`; Metrics
+  `>= 0.9.0`, `< 1.0`.
+- Development and dummy now resolve the pins above.
+
+### Security
+- Security: lockfile-only dependency updates (action_text-trix 2.1.19 → 2.1.21, bootsnap 1.19.0 → 1.27.1, brakeman 7.1.1 → 8.1.1, crass 1.0.8 → 1.0.10, image_processing 1.14.0 → 2.3.4, kamal 2.9.0 → 2.13.0, net-ssh 7.3.8 → 7.3.11, nokogiri 1.19.7 → 1.20.0, puma 8.0.2 → 8.2.1 in the gem lockfile and 8.1.1 → 8.2.1 in the dummy lockfile, rdoc 8.1.0 → 8.2.0, simplecov 0.22.0 → 1.3.3, websocket-driver 0.9.1 → 0.9.2). Dummy `image_processing` pin loosened from `~> 1.2` to `~> 2.0` so the patched 2.x line can resolve.
+
 ## [0.22.1] - 2026-12-30
 
 ### Fixed
@@ -1004,7 +1025,8 @@ the dummy database, and Tailwind when they are already usable.
 - RecordingStudioAccessible integration for default access checks
 - Dummy app coverage for multiple scopes and fallback behavior
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.22.1...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.23.0...HEAD
+[0.23.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.22.1...v0.23.0
 [0.22.1]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.22.0...v0.22.1
 [0.22.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/bowerbird-app/RecordingStudio_root_switchable/compare/v0.20.0...v0.21.0
